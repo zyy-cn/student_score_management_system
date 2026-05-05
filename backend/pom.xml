@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Maven 配置文件固定开头，所有项目必须写，无需修改 -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- Maven 模型版本，固定为4.0.0 -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ====================== 1. SpringBoot 父工程 ====================== -->
+    <!-- 父工程：统一管理所有依赖版本，避免版本冲突，指定SpringBoot 3.4.5版本 -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.4.5</version>
+        <relativePath/>
+    </parent>
+
+    <!-- ====================== 2. 项目基本信息（项目坐标） ====================== -->
+    <!-- 项目组ID：你的自定义包名 -->
+    <groupId>com.herbert</groupId>
+    <!-- 项目名称：模块名 -->
+    <artifactId>backend</artifactId>
+    <!-- 项目版本号：快照版本，开发阶段使用 -->
+    <version>0.0.1-SNAPSHOT</version>
+    <!-- 项目名称 -->
+    <name>backend</name>
+    <!-- 项目描述 -->
+    <description>Spring Boot 3 + Java 17 + MySQL 8 项目</description>
+
+    <!-- ====================== 3. 全局属性配置 ====================== -->
+    <properties>
+        <!-- 指定项目使用Java 17版本编译运行 -->
+        <java.version>17</java.version>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <!-- 项目编码：统一UTF-8，解决中文乱码问题 -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- 自定义MyBatis-Plus版本号，方便统一修改 -->
+        <mybatis-plus.version>3.5.12</mybatis-plus.version>
+    </properties>
+
+    <!-- ====================== 4. 项目依赖（核心：需要下载的jar包） ====================== -->
+    <dependencies>
+        <!-- SpringBoot Web核心：内置Tomcat服务器，用于开发接口、web项目 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- 参数校验：用于接口参数合法性校验（非空、长度、格式等） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- 项目监控：用于生产环境监控项目运行状态（接口健康检查等） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- 开发热重启：修改代码后无需手动重启项目，自动刷新 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- MySQL8驱动：连接MySQL 8.0.36数据库的核心驱动 -->
+        <!-- 无版本号：SpringBoot父工程自动匹配兼容版本 -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Lombok：简化Java代码，自动生成get/set/构造方法等 -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- MyBatis-Plus：SpringBoot3专用，简化数据库操作，无需手写SQL -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+            <version>${mybatis-plus.version}</version>
+        </dependency>
+
+        <!-- 测试依赖：用于单元测试，验证代码功能 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- ====================== 5. 项目构建插件 ====================== -->
+    <build>
+        <plugins>
+            <!-- SpringBoot打包插件：将项目打包成可运行的jar包 -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!-- 打包时排除Lombok，不影响项目运行 -->
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+
+            <!-- Maven编译插件：指定编译编码为UTF-8 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
