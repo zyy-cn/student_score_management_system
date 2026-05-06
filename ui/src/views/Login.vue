@@ -20,7 +20,12 @@
 
         <!-- 登录按钮 -->
         <!-- 给按钮添加点击事件@click -->
-        <button @click = "handleLogin">登录</button>
+        <!-- <button @click = "handleLogin">登录</button> -->
+
+        <div @keyup.enter="handleLogin">
+            <button @click="handleLogin">登录</button>
+            <!-- 监听回车键，触发登录函数 -->
+        </div>
     </div>
 </template>
 
